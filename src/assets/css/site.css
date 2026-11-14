@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: only light;
 
   /* Surfaces */
   --paper: #ffffff;
@@ -47,25 +47,6 @@
   --topbar-h: 4.25rem;
   --radius: 10px;
   --radius-sm: 5px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #121210;
-    --surface: #1b1a17;
-    --ink: #f3f1ea;
-    --ink-2: #c0bcb0;
-    --muted: #8b877c;
-    --line: #2c2a25;
-    --accent: #7fb6e4;
-
-    --mint: #182420;
-    --pink: #241a18;
-    --amber: #242017;
-    --stone: #1e1d19;
-    --note: #29261a;
-    --note-edge: rgb(255 255 255 / 6%);
-  }
 }
 
 *,
@@ -229,11 +210,6 @@ a {
   background: color-mix(in srgb, var(--paper) 96%, transparent);
   backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--line);
-  transition: transform 0.22s ease;
-}
-
-.topbar.is-hidden {
-  transform: translateY(-100%);
 }
 
 .topbar-inner {
@@ -298,8 +274,8 @@ a {
   display: block;
 }
 
-.topbar.is-titled .site-text,
-.topbar.is-titled .ava-stack {
+.topbar.is-titled .site-id,
+.topbar.is-titled .topbar-actions {
   display: none;
 }
 
@@ -382,7 +358,6 @@ a {
   text-align: left;
 }
 
-/* Hover bridge between avatar and card. */
 .hovercard::before {
   content: "";
   position: absolute;
@@ -471,14 +446,6 @@ a {
   border-top: 1px solid var(--line);
 }
 
-.hovercard-id {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
 /* Post cards */
 
 .home {
@@ -547,50 +514,6 @@ a {
   gap: 0 0.4rem;
   font-size: var(--text-sm);
   color: var(--muted);
-}
-
-/* Announcements */
-
-/* Size containment keeps the card from growing its grid row. */
-.announcement {
-  container-type: size;
-  contain-intrinsic-block-size: calc(96px * 4 / 3);
-  overflow: hidden;
-  background: var(--note);
-  border-radius: var(--radius-sm);
-  box-shadow:
-    inset 0 1px 0 var(--note-edge),
-    0 14px 26px -20px rgb(25 24 19 / 60%);
-}
-
-.announcement-link {
-  height: 100%;
-  display: grid;
-  grid-template-columns: var(--thumb, 96px) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  column-gap: var(--s4);
-}
-
-.announcement-link:hover .announcement-text {
-  color: var(--accent);
-}
-
-.announcement-cover {
-  display: block;
-  background: var(--stone);
-}
-
-.announcement-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.announcement-text {
-  align-self: center;
-  padding: var(--s2) var(--s3) var(--s2) 0;
-  font-size: var(--text-base);
-  line-height: 1.45;
 }
 
 /* Page frames */
@@ -674,12 +597,6 @@ a {
   color: var(--ink-2);
 }
 
-.article-author-id {
-  display: block;
-  font-size: var(--text-xs);
-  color: var(--muted);
-}
-
 /* Objects */
 
 .object {
@@ -709,6 +626,11 @@ a {
   margin-top: 0.35rem;
   font-size: 1.375rem;
   line-height: 1.22;
+}
+
+.object-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .object-sub {
@@ -789,6 +711,7 @@ a {
   margin-top: var(--s2);
   font-size: var(--text-sm);
   line-height: 1.5;
+  text-align: center;
   color: var(--ink-2);
 }
 
@@ -824,7 +747,6 @@ a {
   color: var(--paper);
 }
 
-/* Positioned by site.js. */
 .note-tip {
   position: absolute;
   z-index: 70;
@@ -1002,14 +924,6 @@ a {
   font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--muted);
-}
-
-.rail-handle {
-  display: block;
-  font-size: var(--text-xs);
-  line-height: 1.45;
-  color: var(--muted);
-  overflow-wrap: anywhere;
 }
 
 .rail-bio {

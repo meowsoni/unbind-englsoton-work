@@ -1,5 +1,5 @@
 ---
-title: "Strange and wonderful things: strawberries and stones"
+title: "Strange and Wonderful Things, Strawberries and Stones"
 date: 2026-10-09
 cover: /assets/img/covers/blaeu-rollright.jpg
 author:
@@ -10,7 +10,7 @@ featured: false
 blurb: Marginal strawberries in a sixteenth-century geography and an uncountable stone circle in Oxfordshire, from the first months of Strange Geographies.
 ---
 
-The Strange Geographies project team has been busy over the summer setting up this major AHRC-funded project, which aims to investigate and bring to life the weird and wonderful ideas that shaped geographical visions of Britain between around 1200 and 1500. This is a project whose aims stretch from investigating little-studied bodies of manuscript evidence to enhancing the understanding and visitor experience of modern heritage sites, so there has been quite a lot to set up. However, we have started with a strange and wonderful list that is central to all the different parts of the project.
+The Strange Geographies project team has been busy over the summer setting up this major AHRC-funded project, which aims to investigate and bring to life the weird and wonderful ideas that shaped geographical visions of Britain between around 1200 and 1500. This collaboration between Southampton, Queen Mary University of London, and Cambridge University Library has aims that stretch from investigating little-studied bodies of manuscript evidence to enhancing the understanding and visitor experience of modern heritage sites, so there has been quite a lot to set up. However, we have started with a strange and wonderful list that is central to all the different parts of the project.
 
 The *Marvels of Britain* is a text – or perhaps more accurately, a set of interrelated texts –that treat a shifting selection of built and natural phenomena across the island of Britain, from Loch Lomond in Scotland to the Severn Bore, and including sites well known today (Stonehenge, the White Horse at Uffington, the Rollright Stones), structures now destroyed, and sites that can’t be identified, or where identification varies between manuscripts. Lists of marvels range in length from four to about 37 (so far), and appear independently as well as in manuscripts of chronicles from the twelfth century, such those of Ralph de Diceto and Alfred of Beverley, through to the fourteenth, including Ranulph Higden’s widely-copied *Polychronicon*. We find these lists in all sorts of contexts, but almost always with some other types of geographical writing about the British Isles. We are starting by trying to untangle the messy textual histories of these — a prerequisite for thinking about their role in cultural history and geographical thought, and about how medieval sources can help inspire engagement with cultural heritage in our contemporary world.
 

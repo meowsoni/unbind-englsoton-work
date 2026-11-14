@@ -3,25 +3,6 @@
 
   const topbar = document.querySelector("[data-topbar]");
 
-  // Topbar
-
-  if (topbar) {
-    let last = window.scrollY;
-
-    addEventListener(
-      "scroll",
-      () => {
-        const y = Math.max(0, window.scrollY);
-        if (Math.abs(y - last) < 6) return;
-        topbar.classList.toggle("is-hidden", y > last && y > topbar.offsetHeight);
-        last = y;
-      },
-      { passive: true }
-    );
-  }
-
-  // Article title in the topbar
-
   const articleHead = document.querySelector("[data-article-head]");
 
   if (topbar && articleHead && "IntersectionObserver" in window) {

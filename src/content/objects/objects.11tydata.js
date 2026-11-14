@@ -7,6 +7,8 @@ const toArray = (value) =>
 
 const KIND_LABELS = {
   book: "Book under review",
+  "edited-collection": "Edited collection",
+  thesis: "Thesis",
   article: "Article",
   artwork: "Artwork",
   poem: "Poem",

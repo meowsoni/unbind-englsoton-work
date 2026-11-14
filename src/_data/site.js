@@ -8,7 +8,7 @@ export default {
   platform: {
     name: "unbind.dev",
     url: "https://unbind.dev",
-    mark: "/assets/img/unbind-mark.svg",
+    mark: "/assets/img/unbind-mark.png",
     blurb: "a git-based open source publishing platform",
   },
   stackSize: 6,

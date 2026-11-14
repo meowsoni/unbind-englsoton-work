@@ -16,7 +16,7 @@
 {% macro followButton(person) %}
   <button class="btn" type="button" aria-pressed="false"
           data-toggle data-label-on="Following"
-          aria-label="Follow {{ person.data.name }} at {{ person.data.id }}">
+          aria-label="Follow {{ person.data.name }}">
     {{ plusIcon() }}<span class="btn-label">Follow</span>
   </button>
 {% endmacro %}
@@ -53,13 +53,11 @@
       </span>
     {% endif %}
     <span class="hovercard-foot">
-      <span class="hovercard-id">{{ person.data.id }}</span>
       {{ followButton(person) }}
     </span>
   </span>
 {% endmacro %}
 
-{# Reversed to match the right-to-left stack in CSS. #}
 {% macro avatarStack(people, shown = 6) %}
   <div class="ava-stack">
     <span class="ava-faces">
@@ -105,16 +103,6 @@
   </article>
 {% endmacro %}
 
-{% macro announcementCard(post) %}
-  <article class="announcement">
-    <h2 class="visually-hidden">{{ post.data.title }}</h2>
-    <a class="announcement-link" href="{{ post.url }}">
-      <span class="announcement-cover"><img src="{{ post.data.cover }}" alt="" loading="lazy"></span>
-      <span class="announcement-text">{{ post.data.blurb }}</span>
-    </a>
-  </article>
-{% endmacro %}
-
 {# Objects #}
 
 {% macro objectCard(object) %}
@@ -124,7 +112,7 @@
     {% endif %}
     <figcaption class="object-meta">
       <span class="meta">{{ object.data.kindLabel }}</span>
-      <span class="object-title">{{ object.data.title }}</span>
+      <span class="object-title">{% if object.data.url %}<a href="{{ object.data.url }}">{{ object.data.title }}</a>{% else %}{{ object.data.title }}{% endif %}</span>
       {% if object.data.subtitle %}<span class="object-sub">{{ object.data.subtitle }}</span>{% endif %}
       {% if object.data.creator %}<span class="object-sub">{{ object.data.creator }}</span>{% endif %}
       {% if object.data.publisher or object.data.year %}
@@ -165,7 +153,6 @@
         <img class="rail-ava" src="{{ person.data.avatar }}" alt="" loading="lazy">
         <span class="rail-person-names">
           <span class="rail-person-name">{{ person.data.name }}</span>
-          <span class="rail-handle">{{ person.data.id }}</span>
         </span>
       </div>
       <p class="label rail-elsewhere-label">is also a contributor to</p>

@@ -9,7 +9,7 @@ eleventyExcludeFromCollections: true
   <h1 class="visually-hidden">{{ site.name }}, {{ site.institution }}</h1>
   <div class="post-grid">
     {% for post in collections.posts %}
-      {% if post.data.postType == "announcement" %}{{ ui.announcementCard(post) }}{% else %}{{ ui.postCard(post) }}{% endif %}
+      {{ ui.postCard(post) }}
     {% endfor %}
   </div>
 </main>
