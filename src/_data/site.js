@@ -6,8 +6,8 @@ export default {
   description:
     "A collective research blog from the Department of English at the University of Southampton.",
   platform: {
-    name: "unbind.dev",
-    url: "https://unbind.dev",
+    name: "Unbind",
+    url: "https://unbind.morphss.work",
     mark: "/assets/img/unbind-mark.png",
     blurb: "a git-based open source publishing platform",
   },
