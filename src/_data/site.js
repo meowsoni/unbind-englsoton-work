@@ -11,5 +11,5 @@ export default {
     mark: "/assets/img/unbind-mark.png",
     blurb: "a git-based open source publishing platform",
   },
-  stackSize: 6,
+  stackSize: 7,
 };

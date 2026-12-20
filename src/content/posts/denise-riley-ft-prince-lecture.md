@@ -6,4 +6,4 @@ featured: false
 blurb: Does the Poem Think? Denise Riley will deliver the XIV FT Prince Memorial Lecture on 27 October.
 ---
 
-Denise Riley will deliver the XIV FT Prince Memorial Lecture on 27 October.
+Denise Riley will deliver the XIV FT Prince Memorial Lecture on 27 October. It will be titled 'Does a Poem Think?'

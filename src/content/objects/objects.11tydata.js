@@ -9,6 +9,7 @@ const KIND_LABELS = {
   book: "Book under review",
   "edited-collection": "Edited collection",
   thesis: "Thesis",
+  essay: "Essay",
   article: "Article",
   artwork: "Artwork",
   poem: "Poem",
