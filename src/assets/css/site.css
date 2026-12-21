@@ -304,10 +304,22 @@ a {
   background: var(--stone);
 }
 
-.ava img {
+.ava img,
+.ava .ava-fallback {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.ava-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--ink) 10%, var(--paper));
+  color: var(--ink);
+  font-size: 0.72em;
+  letter-spacing: 0.04em;
+  line-height: 1;
 }
 
 .ava-stack {
@@ -390,6 +402,10 @@ a {
   flex: none;
   border-radius: 50%;
   object-fit: cover;
+}
+
+.hovercard-ava.ava-fallback {
+  font-size: 0.85rem;
 }
 
 .hovercard-names {
@@ -595,6 +611,72 @@ a {
   font-size: var(--text-base);
   line-height: 1.4;
   color: var(--ink-2);
+}
+
+.prose p:has(.forum-author) {
+  margin-top: var(--s6);
+}
+
+.forum-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.12em 0.55em 0.12em 0.18em;
+  background: var(--surface);
+  border-radius: var(--radius);
+  font-size: inherit;
+  line-height: 1.2;
+  vertical-align: -0.28em;
+}
+
+.forum-author-ava {
+  display: block;
+  width: 1.35em;
+  height: 1.35em;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--stone);
+}
+
+.forum-author-ava img,
+.forum-author-dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.forum-author-dot {
+  background: var(--muted);
+}
+
+.forum-author-name {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.prose .forum-author a:not(.coin) {
+  text-decoration: none;
+}
+
+.forum-author-name:hover,
+.forum-author-ava:hover {
+  color: var(--accent);
+}
+
+.forum-contributors {
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.forum-contributors li + li {
+  margin-top: var(--s2);
+}
+
+.forum-contributors .rail-person-name {
+  font-size: var(--text-base);
 }
 
 /* Objects */
@@ -913,6 +995,10 @@ a {
   object-fit: cover;
 }
 
+.rail-ava.ava-fallback {
+  font-size: 0.8rem;
+}
+
 .rail-person-names {
   display: block;
   min-width: 0;
@@ -974,6 +1060,10 @@ a {
   flex: none;
   border-radius: 50%;
   object-fit: cover;
+}
+
+.person-ava.ava-fallback {
+  font-size: 1.35rem;
 }
 
 .person-name,

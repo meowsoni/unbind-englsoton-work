@@ -23,11 +23,19 @@
 
 {# Avatars #}
 
+{% macro avatarFace(person, className = "") %}
+  {% if person.data.avatar and (person.data.avatar | avatarAvailable) %}
+    <img{% if className %} class="{{ className }}"{% endif %} src="{{ person.data.avatar }}" alt="{{ person.data.name }}" loading="lazy">
+  {% else %}
+    <span class="{% if className %}{{ className }} {% endif %}ava-fallback" aria-hidden="true">{{ person.data.name | initials }}</span>
+  {% endif %}
+{% endmacro %}
+
 {% macro avatar(person, size = 32) %}
   {% if person %}
     <span class="ava-wrap">
       <a class="ava" href="/people/{{ person.data.slug }}/" style="--ava-size: {{ size }}px">
-        <img src="{{ person.data.avatar }}" alt="{{ person.data.name }}" loading="lazy">
+        {{ avatarFace(person) }}
       </a>
       {{ hovercard(person) }}
     </span>
@@ -37,7 +45,7 @@
 {% macro hovercard(person) %}
   <span class="hovercard" role="tooltip">
     <span class="hovercard-head">
-      <img class="hovercard-ava" src="{{ person.data.avatar }}" alt="">
+      {{ avatarFace(person, "hovercard-ava") }}
       <span class="hovercard-names">
         <span class="hovercard-name">{{ person.data.name }}</span>
         <span class="hovercard-role">{{ person.data.title }}</span>
@@ -82,7 +90,9 @@
 {% macro byline(post) %}
   <p class="post-meta">
     <time class="meta" datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
-    {%- if post.data.authors.length %}
+    {%- if post.data.forum %}
+      <span class="post-byline meta">by Multiple Authors</span>
+    {%- elif post.data.authors.length %}
       <span class="post-byline meta">by
         {%- for id in post.data.authors -%}
           {%- set person = collections.people | findBy("id", id) -%}
@@ -137,7 +147,7 @@
 {% macro personRail(person) %}
   <aside class="rail-card accent-pink">
     <a class="rail-person" href="/people/{{ person.data.slug }}/">
-      <img class="rail-ava" src="{{ person.data.avatar }}" alt="" loading="lazy">
+      {{ avatarFace(person, "rail-ava") }}
       <span class="rail-person-name">{{ person.data.name }}</span>
     </a>
     <p class="rail-person-role">{{ person.data.title }}</p>
@@ -146,11 +156,30 @@
   </aside>
 {% endmacro %}
 
+{% macro contributorsRail(ids) %}
+  <aside class="rail-card accent-pink">
+    <p class="label">Contributors</p>
+    <ul class="forum-contributors">
+      {% for id in ids %}
+        {% set person = collections.people | findBy("id", id) %}
+        {% if person %}
+          <li>
+            <a class="rail-person" href="/people/{{ person.data.slug }}/">
+              {{ avatarFace(person, "rail-ava") }}
+              <span class="rail-person-name">{{ person.data.name }}</span>
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </aside>
+{% endmacro %}
+
 {% macro elsewhereRail(person) %}
   {% if person.data.alsoContributesTo.length %}
     <aside class="rail-card accent-pink">
       <div class="rail-person">
-        <img class="rail-ava" src="{{ person.data.avatar }}" alt="" loading="lazy">
+        {{ avatarFace(person, "rail-ava") }}
         <span class="rail-person-names">
           <span class="rail-person-name">{{ person.data.name }}</span>
         </span>

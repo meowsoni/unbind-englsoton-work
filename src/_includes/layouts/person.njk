@@ -12,7 +12,7 @@ bodyClass: page-person
   <div>
     <header class="band-card accent-stone person-head">
       <div class="person-ident">
-        <img class="person-ava" src="{{ avatar }}" alt="{{ name }}">
+        {{ ui.avatarFace(person, "person-ava") }}
         <span>
           <span class="person-name">{{ name }}</span>
           <span class="person-role">{{ title }}</span>

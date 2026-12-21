@@ -13,18 +13,20 @@ bodyClass: page-article
         <span class="meta">on {{ site.domain }}</span>
       </p>
 
-      {% for id in authors %}
-        {% set person = collections.people | findBy("id", id) %}
-        {% if person %}
-          <div class="article-author">
-            {{ ui.avatar(person, 44) }}
-            <span class="article-author-text">
-              <a class="article-author-name" href="/people/{{ person.data.slug }}/">{{ person.data.name }}</a>
-              <span class="article-author-role">{{ person.data.title }}</span>
-            </span>
-          </div>
-        {% endif %}
-      {% endfor %}
+      {% if not forum %}
+        {% for id in authors %}
+          {% set person = collections.people | findBy("id", id) %}
+          {% if person %}
+            <div class="article-author">
+              {{ ui.avatar(person, 44) }}
+              <span class="article-author-text">
+                <a class="article-author-name" href="/people/{{ person.data.slug }}/">{{ person.data.name }}</a>
+                <span class="article-author-role">{{ person.data.title }}</span>
+              </span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
 
       {% for slug in targetObjects %}
         {% set object = collections.objects | findBy("slug", slug) %}
@@ -42,9 +44,13 @@ bodyClass: page-article
       {% set project = collections.projects | findBy("slug", slug) %}
       {% if project %}{{ ui.projectRail(project) }}{% endif %}
     {% endfor %}
-    {% for id in authors %}
-      {% set person = collections.people | findBy("id", id) %}
-      {% if person %}{{ ui.personRail(person) }}{% endif %}
-    {% endfor %}
+    {% if forum %}
+      {{ ui.contributorsRail(authors) }}
+    {% else %}
+      {% for id in authors %}
+        {% set person = collections.people | findBy("id", id) %}
+        {% if person %}{{ ui.personRail(person) }}{% endif %}
+      {% endfor %}
+    {% endif %}
   </div>
 </main>

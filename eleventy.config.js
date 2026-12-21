@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import markdownIt from "markdown-it";
 import markdownItFootnote from "markdown-it-footnote";
 
@@ -28,6 +30,59 @@ export default function (eleventyConfig) {
   md.renderer.rules.footnote_block_close = () => "</ol>\n</section>\n";
 
   eleventyConfig.setLibrary("md", md);
+
+  const escapeHtml = (value = "") =>
+    String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const loadPeople = () => {
+    const dir = path.join("src", "content", "people");
+    return fs
+      .readdirSync(dir)
+      .filter((file) => file.endsWith(".md"))
+      .map((file) => {
+        const raw = fs.readFileSync(path.join(dir, file), "utf8");
+        const field = (key) => raw.match(new RegExp(`^${key}:\\s*(.+)$`, "m"))?.[1]?.trim();
+        return {
+          name: field("name"),
+          avatar: field("avatar"),
+          slug: file.replace(/\.md$/, ""),
+        };
+      });
+  };
+
+  const forumAuthorInline = (person) => {
+    const avatarPath = person.avatar
+      ? path.join("src", person.avatar.replace(/^\//, ""))
+      : "";
+    const hasAvatar = avatarPath && fs.existsSync(avatarPath);
+    const face = hasAvatar
+      ? `<img src="${escapeHtml(person.avatar)}" alt="">`
+      : `<span class="forum-author-dot" aria-hidden="true"></span>`;
+    return [
+      '<span class="forum-author">',
+      `<a class="forum-author-ava" href="/people/${escapeHtml(person.slug)}/">${face}</a>`,
+      `<a class="forum-author-name" href="/people/${escapeHtml(person.slug)}/">${escapeHtml(person.name)}</a>`,
+      "</span> ",
+    ].join("");
+  };
+
+  eleventyConfig.addPreprocessor("forumAuthors", "md", (data, content) => {
+    if (data.kind !== "forum") return content;
+    const people = loadPeople();
+    return content
+      .replace(/^\s*__\s*$/gm, "")
+      .replace(/^ *@\s*(.+?)\s*$/gm, (match, label) => {
+        const person = people.find(
+          (entry) => entry.name && entry.name.toLowerCase() === label.trim().toLowerCase()
+        );
+        return person ? forumAuthorInline(person) : match;
+      })
+      .replace(/(<span class="forum-author">.*?<\/span>)\n+/g, "$1");
+  });
 
   // Filters
 
@@ -65,6 +120,20 @@ export default function (eleventyConfig) {
         (a.data.order ?? 999) - (b.data.order ?? 999) ||
         String(a.data.name).localeCompare(String(b.data.name))
     )
+  );
+
+  eleventyConfig.addFilter("avatarAvailable", (avatar) => {
+    if (!avatar) return false;
+    return fs.existsSync(path.join("src", String(avatar).replace(/^\//, "")));
+  });
+
+  eleventyConfig.addFilter("initials", (name = "") =>
+    String(name)
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0].toUpperCase())
+      .join("")
   );
 
   // Collections

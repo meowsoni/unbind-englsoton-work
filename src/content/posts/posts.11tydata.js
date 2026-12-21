@@ -17,5 +17,6 @@ export default {
     targetObjects: (data) => toArray(data["target-object"]),
     targetProjects: (data) => toArray(data["target-project"]),
     featured: (data) => data.featured === true,
+    forum: (data) => data.kind === "forum",
   },
 };
